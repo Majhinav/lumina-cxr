@@ -1,0 +1,67 @@
+{
+  "model_type": "experimental_multiclass",
+  "classes": [
+    "Lung Opacity",
+    "Normal",
+    "Viral Pneumonia"
+  ],
+  "input_size": [
+    224,
+    224
+  ],
+  "dataset_url": "https://www.kaggle.com/datasets/fatemehmehrparvar/lung-disease",
+  "dataset_license": "CC BY 4.0",
+  "random_seed": 42,
+  "exact_duplicate_copies_removed": 5,
+  "split_counts": {
+    "train": 2428,
+    "validation": 521,
+    "test": 521
+  },
+  "split_method": "stratified image-level split; source dataset has no patient IDs, so patient-level separation cannot be verified",
+  "validation": {
+    "purpose": "internal dataset holdout only; not clinical validation",
+    "accuracy": 0.9155470249520153,
+    "macro_f1": 0.9167868266346547,
+    "confusion_matrix": [
+      [
+        152,
+        17,
+        0
+      ],
+      [
+        15,
+        165,
+        8
+      ],
+      [
+        2,
+        2,
+        160
+      ]
+    ],
+    "per_class": {
+      "Lung Opacity": {
+        "precision": 0.8994082840236687,
+        "recall": 0.8994082840236687,
+        "f1": 0.8994082840236687,
+        "support": 169
+      },
+      "Normal": {
+        "precision": 0.8967391304347826,
+        "recall": 0.8776595744680851,
+        "f1": 0.8870967741935484,
+        "support": 188
+      },
+      "Viral Pneumonia": {
+        "precision": 0.9523809523809523,
+        "recall": 0.975609756097561,
+        "f1": 0.963855421686747,
+        "support": 164
+      }
+    }
+  },
+  "best_validation_loss": 0.25949305295944214,
+  "epochs_run": 12,
+  "model_sha256": "ddee0dfe3ae7c6ade66f2a0ec1e4372fd3c543d84c70d6b08f7e779f5b55e91b"
+}

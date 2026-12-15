@@ -1,0 +1,365 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f8fafc">
+    <title>Lumina CXR | Clinical workspace</title>
+    <link rel="stylesheet" href="/app-assets/app.css">
+    <script src="/app-assets/app.js" defer></script>
+  </head>
+  <body>
+    <section id="auth-shell" class="auth-shell">
+      <div class="auth-brand">
+        <span class="brand-mark" aria-hidden="true">L</span>
+        <span>Lumina <strong>CXR</strong></span>
+      </div>
+      <div class="auth-card">
+        <p class="eyebrow">PRIVATE CLINICAL WORKSPACE</p>
+        <h1 id="auth-title">Welcome back</h1>
+        <p class="muted">Sign in to review your saved X-ray screening reports.</p>
+        <form id="auth-form">
+          <label id="name-field" class="field" hidden>
+            <span>Full name</span>
+            <input id="auth-name" name="name" autocomplete="name">
+          </label>
+          <label class="field">
+            <span>Email address</span>
+            <input id="auth-email" name="email" type="email"
+                   autocomplete="email" required maxlength="254">
+          </label>
+          <label class="field">
+            <span>Password</span>
+            <input id="auth-password" name="password" type="password"
+                   autocomplete="current-password" required maxlength="72">
+          </label>
+          <button id="auth-submit" class="button button-primary button-wide"
+                  type="submit">Sign in</button>
+        </form>
+        <p id="auth-error" class="form-error" role="alert"></p>
+        <p class="auth-switch">
+          <span id="auth-switch-label">New to Lumina?</span>
+          <button id="auth-switch" class="button-link" type="button">Create an account</button>
+        </p>
+        <p class="auth-footnote">
+          For private access only. This screening tool is not a diagnosis.
+        </p>
+      </div>
+    </section>
+
+    <div id="app-shell" class="app-shell" hidden>
+      <aside id="sidebar" class="sidebar">
+        <div class="brand-row">
+          <span class="brand-mark" aria-hidden="true">L</span>
+          <span class="brand-name">Lumina <strong>CXR</strong></span>
+          <button id="sidebar-close" class="icon-button mobile-only"
+                type="button" aria-label="Close navigation">x</button>
+        </div>
+        <p class="nav-caption">WORKSPACE</p>
+        <nav class="sidebar-nav" aria-label="Main navigation">
+          <button class="nav-link active" data-view="overview" type="button">
+            <span class="nav-icon" aria-hidden="true">O</span>Overview Dashboard
+          </button>
+          <button class="nav-link" data-view="analysis" type="button">
+            <span class="nav-icon" aria-hidden="true">+</span>New X-ray Analysis
+          </button>
+          <button class="nav-link" data-view="reports" type="button">
+            <span class="nav-icon" aria-hidden="true">R</span>My Reports
+          </button>
+          <button class="nav-link" data-view="compare" type="button">
+            <span class="nav-icon" aria-hidden="true">&lt;&gt;</span>Compare Scans
+          </button>
+          <a class="nav-link" href="/consult?focus=respiratory">
+            <span class="nav-icon" aria-hidden="true">M</span>Find Specialists &amp; Consult
+          </a>
+          <button class="nav-link" data-view="verification" type="button">
+            <span class="nav-icon" aria-hidden="true">V</span>Get Instant Verification
+          </button>
+          <button class="nav-link" data-view="assistant" type="button">
+            <span class="nav-icon" aria-hidden="true">?</span>Chest Health Assistant
+          </button>
+        </nav>
+        <div class="sidebar-bottom">
+          <div class="privacy-note">
+            <span class="privacy-dot"></span>
+            <span>Private to your account<br><small>Images stored locally</small></span>
+          </div>
+          <button id="logout-button" class="nav-link logout-link" type="button">
+            <span class="nav-icon" aria-hidden="true">-&gt;</span>Sign out
+          </button>
+        </div>
+      </aside>
+
+      <div id="sidebar-scrim" class="sidebar-scrim"></div>
+      <main class="main-content">
+        <header class="topbar">
+          <button id="menu-button" class="icon-button mobile-only"
+                  type="button" aria-label="Open navigation">Menu</button>
+          <div class="breadcrumb">Workspace <span>/</span> <strong id="page-title">Overview</strong></div>
+          <div class="topbar-user">
+            <span class="avatar" id="user-avatar">U</span>
+            <span id="user-name">Your account</span>
+          </div>
+        </header>
+
+        <div class="page-content">
+          <section id="view-overview" class="view-panel">
+            <div class="welcome-row">
+              <div>
+                <p class="eyebrow">YOUR CLINICAL WORKSPACE</p>
+                <h1 id="welcome-title">Good day</h1>
+                <p class="muted">A clear place to organize AI-assisted X-ray screening.</p>
+              </div>
+              <button class="button button-primary" data-open-view="analysis" type="button">
+                    <span aria-hidden="true">+</span> Start a new scan
+              </button>
+            </div>
+            <div class="notice notice-amber">
+              <strong>Screening support only.</strong> Model scores are uncalibrated
+              indicators, not a diagnosis. Have X-rays reviewed by a qualified clinician.
+            </div>
+            <div class="stats-grid">
+              <article class="card stat-card">
+                <span class="stat-icon blue">R</span>
+                <span class="stat-label">Total scans</span>
+                <strong id="total-scans" class="stat-value">-</strong>
+                <span class="muted small">Saved to your local account</span>
+              </article>
+              <article class="card stat-card">
+                <span class="stat-icon teal">V</span>
+                <span class="stat-label">Awaiting review</span>
+                <strong id="pending-reviews" class="stat-value">-</strong>
+                <span class="muted small">Verification requests in progress</span>
+              </article>
+              <article class="card latest-card">
+                <div class="card-heading">
+                  <div><span class="eyebrow">LATEST SCAN</span><h2 id="latest-label">No scans yet</h2></div>
+                  <span id="latest-badge" class="badge badge-neutral">-</span>
+                </div>
+                <p id="latest-date" class="muted small">Upload an X-ray to get started.</p>
+                <p id="latest-verification" class="small"></p>
+                <button class="button button-secondary button-small"
+                        data-open-view="reports" type="button">View reports</button>
+              </article>
+            </div>
+            <div class="section-heading">
+              <div><p class="eyebrow">QUICK ACTIONS</p><h2>What would you like to do?</h2></div>
+            </div>
+            <div class="quick-grid">
+              <button class="card quick-card" data-open-view="analysis" type="button">
+                <span class="quick-icon blue">+</span><strong>Analyze an X-ray</strong>
+                <span class="muted small">Upload an image or use your camera</span>
+              </button>
+              <a class="card quick-card" href="/consult?focus=respiratory">
+                <span class="quick-icon teal">M</span><strong>Find a specialist</strong>
+                <span class="muted small">Search nearby respiratory care</span>
+              </a>
+              <button class="card quick-card" data-open-view="verification" type="button">
+                <span class="quick-icon amber">V</span><strong>Request a second opinion</strong>
+                <span class="muted small">Prepare a clinician review packet</span>
+              </button>
+            </div>
+            <div class="notice notice-red">
+              <strong>Emergency?</strong> For severe difficulty breathing, bluish lips,
+              chest pain, or sudden confusion, seek emergency care now.
+              <a href="tel:112">Call 112 in India</a> or your local emergency number.
+            </div>
+          </section>
+
+          <section id="view-analysis" class="view-panel" hidden>
+            <div class="page-heading">
+              <p class="eyebrow">IMAGE SCREENING</p>
+              <h1>New X-ray analysis</h1>
+              <p class="muted">Add a chest X-ray image to receive AI-assisted screening scores.</p>
+            </div>
+            <div class="analysis-layout">
+              <article class="card analysis-form-card">
+                <div class="card-heading">
+                  <div><h2>Upload image</h2><p class="muted small">PNG, JPG, or JPEG | Max 10 MiB</p></div>
+                  <span class="step-number">01</span>
+                </div>
+                <label id="drop-zone" class="drop-zone" for="xray-file">
+                  <input id="xray-file" type="file" accept=".png,.jpg,.jpeg,image/png,image/jpeg">
+                  <span class="upload-icon" aria-hidden="true">+</span>
+                  <strong>Drop your X-ray here</strong>
+                  <span class="muted small">or browse files on your device</span>
+                </label>
+                <div class="camera-row">
+                  <span class="muted small">Prefer to capture an image?</span>
+                  <button id="camera-open" class="button button-secondary button-small"
+                          type="button" aria-label="Open camera">
+                    <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 7h3l1.5-2h7L17 7h3a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1Zm8 3a4 4 0 1 0 0 8 4 4 0 0 0 0-8Zm0 2a2 2 0 1 1 0 4 2 2 0 0 1 0-4Z"/></svg>
+                    Use camera
+                  </button>
+                </div>
+                <label class="field">
+                  <span>City for project specialist directory</span>
+                  <select id="scan-city">
+                    <option value="Bengaluru">Bengaluru</option>
+                    <option value="Other">Other city</option>
+                  </select>
+                </label>
+                <label id="other-city-field" class="field" hidden>
+                  <span>Enter city</span>
+                  <input id="other-city" type="text" maxlength="100" placeholder="City">
+                </label>
+                <button id="analyze-button" class="button button-primary button-wide"
+                        type="button" disabled>
+                  Analyze X-ray
+                </button>
+                <p class="muted small privacy-copy">
+                  Your image is stored privately in this app's local MongoDB-backed
+                  account history. It is not sent to an external AI service.
+                </p>
+              </article>
+              <article class="card preview-card">
+                <div class="card-heading">
+                  <div><h2>Image preview</h2><p class="muted small">Review the selected image before analysis.</p></div>
+                  <span class="step-number">02</span>
+                </div>
+                <div id="preview-empty" class="preview-empty">
+                  <span class="preview-placeholder" aria-hidden="true">IMG</span>
+                  <span>Your image preview will appear here</span>
+                </div>
+                <img id="image-preview" class="image-preview" alt="Selected X-ray preview" hidden>
+                <div id="selected-file-name" class="muted small file-name"></div>
+                <p id="analysis-error" class="form-error" role="alert"></p>
+              </article>
+            </div>
+            <div id="analysis-loading" class="card loading-card" hidden>
+              <span class="spinner" aria-hidden="true"></span>
+              <div><strong>Analyzing your X-ray</strong><p class="muted small">This may take a few moments. Keep this page open.</p></div>
+            </div>
+            <div id="analysis-result" class="result-stack" hidden></div>
+          </section>
+
+          <section id="view-reports" class="view-panel" hidden>
+            <div class="page-heading">
+              <p class="eyebrow">YOUR HISTORY</p>
+              <h1>My reports</h1>
+              <p class="muted">Search, review, export, or delete your saved scans.</p>
+            </div>
+            <div class="toolbar card">
+              <label class="search-field"><span class="sr-only">Search reports</span>
+                <span aria-hidden="true">S</span><input id="report-search" type="search" placeholder="Search reports">
+              </label>
+              <label class="field-inline"><span class="muted small">From</span><input id="date-from" type="date"></label>
+              <label class="field-inline"><span class="muted small">To</span><input id="date-to" type="date"></label>
+            </div>
+            <div id="reports-list" class="reports-grid"></div>
+            <div id="reports-empty" class="card empty-state" hidden>
+              <span class="preview-placeholder" aria-hidden="true">PDF</span>
+              <h2>No reports found</h2>
+              <p class="muted">Start a new analysis or adjust your search filters.</p>
+              <button class="button button-primary" data-open-view="analysis" type="button">Analyze an X-ray</button>
+            </div>
+          </section>
+
+          <section id="view-compare" class="view-panel" hidden>
+            <div class="page-heading">
+              <p class="eyebrow">SIDE-BY-SIDE REVIEW</p>
+              <h1>Compare scans</h1>
+              <p class="muted">Compare two saved images for discussion with your clinician.</p>
+            </div>
+            <div class="notice notice-amber">
+              This view does not measure disease progression or clinical change.
+              Differences in scores are not a medical conclusion.
+            </div>
+            <div class="compare-controls card">
+              <label class="field"><span>First scan</span><select id="compare-first"></select></label>
+              <span class="compare-mark" aria-hidden="true">&lt;&gt;</span>
+              <label class="field"><span>Second scan</span><select id="compare-second"></select></label>
+            </div>
+            <div id="compare-results" class="compare-grid"></div>
+            <div id="compare-empty" class="card empty-state" hidden>
+              <h2>Two scans are needed</h2><p class="muted">Save at least two X-ray analyses to compare them here.</p>
+            </div>
+          </section>
+
+          <section id="view-verification" class="view-panel" hidden>
+            <div class="page-heading">
+              <p class="eyebrow">HUMAN REVIEW</p>
+              <h1>Get instant verification</h1>
+              <p class="muted">Prepare a second-opinion packet and track a clinician review request.</p>
+            </div>
+            <div class="notice notice-amber">
+              A PDF packet is not a medical verification. Only an independent,
+              qualified clinician can confirm or override an AI screening result.
+              This app does not provide clinician review.
+            </div>
+            <article class="card verification-card">
+              <label class="field"><span>Select a saved scan</span><select id="verification-scan"></select></label>
+              <div id="verification-preview" class="verification-preview"></div>
+              <div class="action-row">
+                <button id="verification-pdf" class="button button-secondary" type="button">Download clinical packet PDF</button>
+                <button id="verification-request" class="button button-primary" type="button">Log a review request</button>
+              </div>
+              <div id="verification-tracker" class="tracker" hidden></div>
+              <label id="verification-note-field" class="field" hidden>
+                <span>External clinician note (optional)</span>
+                <textarea id="verification-note" rows="4" maxlength="5000"
+                          placeholder="Paste a note received from a qualified clinician. Notes are user-submitted and are not independently verified by this app."></textarea>
+              </label>
+              <button id="verification-note-submit" class="button button-secondary" type="button" hidden>
+                Submit note for review tracking
+              </button>
+            </article>
+          </section>
+
+          <section id="view-assistant" class="view-panel" hidden>
+            <div class="page-heading">
+              <p class="eyebrow">EDUCATION &amp; PREPARATION</p>
+              <h1>Chest health assistant</h1>
+              <p class="muted">Educational prompts and a checklist to help prepare for a clinician visit.</p>
+            </div>
+            <div class="notice notice-amber">
+              This is a fixed educational guide, not an AI chatbot or a medical
+              professional. It cannot diagnose, recommend medication, or assess emergencies.
+            </div>
+            <div class="assistant-layout">
+              <article class="card">
+                <h2>Common questions</h2>
+                <div class="question-list">
+                  <button class="question-button" data-question="score" type="button">What does my screening score mean?</button>
+                  <button class="question-button" data-question="symptoms" type="button">What symptoms should I discuss?</button>
+                  <button class="question-button" data-question="xray" type="button">How should I prepare for an X-ray review?</button>
+                  <button class="question-button" data-question="emergency" type="button">When should I seek urgent help?</button>
+                </div>
+                <div id="assistant-answer" class="assistant-answer" aria-live="polite">
+                  <p class="muted">Choose a question to see general, source-linked information.</p>
+                </div>
+              </article>
+              <article class="card">
+                <h2>Appointment checklist</h2>
+                <p class="muted small">Use this checklist to prepare for a qualified clinician.</p>
+                <label class="check-row"><input type="checkbox"> Bring the original X-ray image and report.</label>
+                <label class="check-row"><input type="checkbox"> Note symptoms, when they started, and changes over time.</label>
+                <label class="check-row"><input type="checkbox"> Bring relevant medicines, allergies, and medical history.</label>
+                <label class="check-row"><input type="checkbox"> Ask what follow-up is appropriate for your situation.</label>
+                <a class="button button-secondary button-small" href="/consult?focus=respiratory">Find respiratory care</a>
+              </article>
+            </div>
+            <p class="source-note">Education is for general information and is marked NEEDS CLINICAL REVIEW.</p>
+          </section>
+        </div>
+      </main>
+    </div>
+
+    <dialog id="camera-dialog" class="camera-dialog">
+      <div class="dialog-heading">
+        <div><p class="eyebrow">CAPTURE IMAGE</p><h2>Camera preview</h2></div>
+        <button id="camera-close" class="icon-button" type="button" aria-label="Close camera">x</button>
+      </div>
+      <video id="camera-video" autoplay playsinline></video>
+      <p class="muted small">Hold the X-ray flat, well-lit, and within the frame.</p>
+      <p id="camera-error" class="form-error" role="alert"></p>
+      <div class="action-row">
+        <button id="camera-capture" class="button button-primary" type="button" disabled>Capture image</button>
+        <button id="camera-cancel" class="button button-secondary" type="button">Cancel</button>
+      </div>
+      <canvas id="camera-canvas" hidden></canvas>
+    </dialog>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  </body>
+</html>

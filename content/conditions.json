@@ -1,0 +1,73 @@
+{
+  "conditions": {
+    "Normal": {
+      "review_status": "NEEDS CLINICAL REVIEW",
+      "result_message": "The model did not flag strong opacity or viral pneumonia patterns. This AI screening result cannot rule out early or subtle conditions.",
+      "plain_language_meaning": "The model assigned its highest score to the Normal class, meaning it did not identify strong patterns associated with its Lung Opacity or Viral Pneumonia classes. This is not a radiologist's interpretation, and an AI screening score cannot rule out early or subtle conditions.",
+      "common_symptoms": "The model does not assess symptoms. If cough, fever, shortness of breath, chest discomfort, or fatigue persist, discuss them with a doctor even when the top model class is Normal.",
+      "when_to_seek_care": "Arrange routine medical follow-up for persistent or concerning respiratory symptoms. Seek emergency care for the warning signs shown below.",
+      "what_to_consider_next": "A doctor can review the original X-ray alongside symptoms and medical history and decide whether further evaluation is appropriate.",
+      "specialist_type": "A General Physician or primary-care doctor can assess symptoms; a Radiologist interprets the X-ray.",
+      "source_url": "https://www.radiologyinfo.org/en/info/chestrad",
+      "additional_source_urls": [
+        "https://medlineplus.gov/xrays.html"
+      ]
+    },
+    "Pneumonia": {
+      "review_status": "NEEDS CLINICAL REVIEW",
+      "result_message": "The model flagged a possible pattern consistent with pneumonia. This is not a diagnosis.",
+      "plain_language_meaning": "Pneumonia is an infection of the lungs. It can affect the air sacs, but this model score cannot confirm that a person has pneumonia.",
+      "common_symptoms": "Symptoms can include cough, fever or chills, shortness of breath, chest pain when breathing or coughing, and fatigue. Symptoms vary between people.",
+      "when_to_seek_care": "Contact a qualified healthcare professional with concerns or symptoms. Seek emergency care immediately for the warning signs shown below.",
+      "what_to_consider_next": "Have a qualified clinician review the original image together with symptoms and medical history. The clinician decides whether further evaluation is appropriate.",
+      "specialist_type": "A primary-care clinician can provide an initial review; a radiologist interprets the image. Any further referral should be clinician-directed.",
+      "source_url": "https://www.cdc.gov/pneumonia/about/index.html",
+      "additional_source_urls": [
+        "https://medlineplus.gov/pneumonia.html",
+        "https://www.nhs.uk/conditions/pneumonia/"
+      ]
+    },
+    "Lung Opacity": {
+      "review_status": "NEEDS CLINICAL REVIEW",
+      "result_message": "The model's top class is Lung Opacity. This is an image-pattern label, not a diagnosis.",
+      "plain_language_meaning": "A lung opacity is an area that appears denser or cloudier on a chest X-ray. It can reflect fluid, inflammation, infection (including pneumonia), or other pulmonary changes; this does not by itself establish an infection or its cause.",
+      "common_symptoms": "Discuss cough, shortness of breath, fever, chest discomfort, or fatigue with a doctor. These symptoms are not specific to one cause, and the model does not assess them.",
+      "when_to_seek_care": "Arrange clinical review of the original X-ray, particularly if respiratory symptoms are present, new, worsening, or persistent. Seek emergency care for the warning signs shown below.",
+      "what_to_consider_next": "A Pulmonologist or Radiologist can review the original image with symptoms and medical history. Further tests or treatment decisions belong to a qualified clinician.",
+      "specialist_type": "Pulmonologist or Radiologist",
+      "source_url": "https://www.radiologyinfo.org/en/info/chestrad",
+      "additional_source_urls": [
+        "https://medlineplus.gov/xrays.html"
+      ]
+    },
+    "Viral Pneumonia": {
+      "review_status": "NEEDS CLINICAL REVIEW",
+      "result_message": "The model's top class is Viral Pneumonia. This screening pattern cannot confirm a viral infection and is not a diagnosis of pneumonia.",
+      "plain_language_meaning": "Viral pneumonia is inflammation and infection of the lower respiratory tract caused by a virus. This model class is an image-screening pattern only; it cannot confirm that a person's illness is viral, establish the cause of an opacity, or determine severity.",
+      "common_symptoms": "Symptoms to discuss with a clinician include fever, dry or productive cough, fatigue, and shortness of breath. These symptoms can have many causes, and the model does not assess them.",
+      "when_to_seek_care": "Arrange prompt evaluation by a Pulmonologist or General Physician, especially if symptoms are present or worsening. Seek emergency care for the warning signs shown below.",
+      "what_to_consider_next": "A clinician may perform a clinical examination and check oxygen level with pulse oximetry, then decide whether further tests are needed. Do not use this model score to choose treatment.",
+      "specialist_type": "Pulmonologist or General Physician",
+      "source_url": "https://www.cdc.gov/pneumonia/about/index.html",
+      "additional_source_urls": [
+        "https://medlineplus.gov/pneumonia.html"
+      ]
+    }
+  },
+  "emergency_guidance": {
+    "review_status": "NEEDS CLINICAL REVIEW",
+    "title": "Emergency warning signs",
+    "message": "Seek emergency care immediately or call your local emergency number for severe difficulty breathing, blue or grey lips or skin, sudden confusion, chest pain, or coughing blood. Do not use this app to assess an emergency.",
+    "symptoms": [
+      "Severe difficulty breathing",
+      "Blue or grey lips or skin",
+      "Sudden confusion",
+      "Chest pain",
+      "Coughing blood"
+    ],
+    "source_urls": [
+      "https://www.nhs.uk/conditions/pneumonia/",
+      "https://www.nhs.uk/conditions/heart-attack/"
+    ]
+  }
+}

@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f8fafc">
+    <title>Find specialists | Lumina CXR</title>
+    <link rel="stylesheet" href="/app-assets/app.css">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+    <style>
+      .consult-page { max-width: 1240px; margin: 0 auto; padding: 26px; }
+      .consult-header { display:flex; align-items:center; justify-content:space-between; gap:16px; margin-bottom:22px; }
+      .consult-brand { display:flex; align-items:center; gap:10px; color:#0f172a; font-weight:700; }
+      .consult-controls { display:grid; grid-template-columns:minmax(180px,1fr) auto; align-items:end; gap:12px; padding:17px; }
+      .consult-controls .field { margin:0; }
+      .consult-layout { display:grid; grid-template-columns:minmax(0,1.15fr) minmax(340px,.85fr); gap:15px; margin-top:15px; }
+      #map { min-height:560px; overflow:hidden; border:1px solid #e2e8f0; border-radius:12px; background:#e2e8f0; }
+      .consult-results { max-height:650px; overflow:auto; padding:14px; }
+      .facility-list { display:grid; gap:10px; }
+      .facility-card { padding:14px; border:1px solid #e2e8f0; border-radius:10px; background:#fff; cursor:pointer; }
+      .facility-card:hover,.facility-card.active { border-color:#93c5fd; box-shadow:0 3px 12px rgb(15 23 42 / 7%); }
+      .facility-card p { margin:5px 0; }
+      .facility-actions { display:flex; flex-wrap:wrap; gap:8px; margin-top:10px; }
+      .facility-actions .button { min-height:32px; padding:6px 9px; font-size:11px; }
+      .consult-directory { margin-top:18px; padding:18px; }
+      .facility-filter { display:flex; flex-wrap:wrap; gap:8px; margin:12px 0; padding:0; border:0; }
+      .facility-filter legend { margin-bottom:7px; color:#64748b; font-size:12px; font-weight:600; }
+      .facility-filter label { display:flex; align-items:center; gap:7px; padding:8px 10px; border:1px solid #e2e8f0; border-radius:8px; color:#334155; font-size:12px; cursor:pointer; }
+      .facility-filter input { accent-color:#1d4ed8; }
+      .hours-details { margin-top:7px; color:#475569; font-size:11px; }
+      .badge-respiratory { background:#ccfbf1; color:#115e59; }
+      @media(max-width:850px) {
+        .consult-page { padding:18px 14px; }
+        .consult-layout { grid-template-columns:1fr; }
+        #map { min-height:360px; }
+        .consult-results { max-height:none; }
+      }
+      @media(max-width:600px) {
+        .consult-controls { grid-template-columns:1fr; }
+        .consult-header { align-items:flex-start; flex-direction:column; }
+      }
+    </style>
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" defer></script>
+    <script src="/consult-assets/consult.js" defer></script>
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside id="consult-sidebar" class="sidebar">
+        <div class="brand-row">
+          <span class="brand-mark" aria-hidden="true">L</span>
+          <span class="brand-name">Lumina <strong>CXR</strong></span>
+          <button id="consult-sidebar-close" class="icon-button mobile-only"
+                  type="button" aria-label="Close navigation">x</button>
+        </div>
+        <p class="nav-caption">WORKSPACE</p>
+        <nav class="sidebar-nav" aria-label="Main navigation">
+          <a class="nav-link" href="/?view=overview"><span class="nav-icon" aria-hidden="true">O</span>Overview Dashboard</a>
+          <a class="nav-link" href="/?view=analysis"><span class="nav-icon" aria-hidden="true">+</span>New X-ray Analysis</a>
+          <a class="nav-link" href="/?view=reports"><span class="nav-icon" aria-hidden="true">R</span>My Reports</a>
+          <a class="nav-link" href="/?view=compare"><span class="nav-icon" aria-hidden="true">&lt;&gt;</span>Compare Scans</a>
+          <a class="nav-link active" href="/consult?focus=respiratory" aria-current="page"><span class="nav-icon" aria-hidden="true">M</span>Find Specialists &amp; Consult</a>
+          <a class="nav-link" href="/?view=verification"><span class="nav-icon" aria-hidden="true">V</span>Get Instant Verification</a>
+          <a class="nav-link" href="/?view=assistant"><span class="nav-icon" aria-hidden="true">?</span>Chest Health Assistant</a>
+        </nav>
+        <div class="sidebar-bottom">
+          <div class="privacy-note"><span class="privacy-dot"></span><span>Private to your account<br><small>Location is not saved</small></span></div>
+          <a class="nav-link" href="/">Back to workspace</a>
+        </div>
+      </aside>
+      <div id="consult-sidebar-scrim" class="sidebar-scrim"></div>
+      <main class="main-content">
+        <header class="topbar">
+          <button id="consult-menu-button" class="icon-button mobile-only"
+                  type="button" aria-label="Open navigation">Menu</button>
+          <div class="breadcrumb">Workspace <span>/</span> <strong>Specialists &amp; Consult</strong></div>
+          <a class="button button-secondary button-small" href="/">Back to dashboard</a>
+        </header>
+        <div class="consult-page">
+      <div class="page-heading">
+        <p class="eyebrow">FIND RESPIRATORY CARE</p>
+        <h1>Specialists &amp; consult</h1>
+        <p class="muted">Find nearby hospitals, clinics, and doctors using OpenStreetMap community data.</p>
+      </div>
+      <div class="notice notice-amber">
+        OpenStreetMap listings cannot verify that a facility treats pneumonia or is
+        appropriate for your needs. Call ahead to confirm services and availability.
+        For emergencies, call 112 in India or your local emergency number.
+        <a href="tel:112">Call 112</a>
+      </div>
+      <p class="muted small">
+        Your location is requested only after you click <strong>Use my current location</strong>.
+        The app sends your coordinates to Overpass for this search, or your entered city/PIN
+        to Nominatim. This app does not save live GPS coordinates or location
+        searches to MongoDB.
+      </p>
+      <div class="consult-controls card">
+        <label class="field"><span>City or PIN</span>
+          <input id="location-query" type="text" autocomplete="postal-code"
+                 placeholder="Enter a city or PIN">
+        </label>
+        <div class="action-row" style="margin:0">
+          <button id="manual-search" class="button button-primary" type="button">Search</button>
+          <button id="current-location" class="button button-secondary" type="button">Use my current location</button>
+        </div>
+      </div>
+      <p id="consult-status" class="muted small" role="status" aria-live="polite">
+        Enter a city or PIN, or choose current location to search.
+      </p>
+      <div class="consult-layout">
+        <div id="map" aria-label="OpenStreetMap of nearby hospitals and clinics"></div>
+        <section class="card consult-results" aria-label="Search results">
+          <div class="card-heading">
+            <div><p class="eyebrow">OPENSTREETMAP RESULTS</p><h2>Nearby hospitals and facilities</h2></div>
+          </div>
+          <fieldset class="facility-filter">
+            <legend>Facility filter</legend>
+            <label><input type="radio" name="facility-filter" value="specialty" checked>
+              Chest &amp; Respiratory Specialty Only</label>
+            <label><input type="radio" name="facility-filter" value="all">
+              All Nearby Hospitals &amp; Clinics</label>
+          </fieldset>
+          <div id="facility-results" class="facility-list">
+            <p class="muted small">Search to see map listings.</p>
+          </div>
+        </section>
+      </div>
+      <section class="card consult-directory">
+        <p class="eyebrow">PROJECT DIRECTORY</p>
+        <h2>Curated specialist entries</h2>
+        <p class="muted small">
+          These entries come from the project directory and are not independently verified
+          or confirmed as nearby. Practo links may be general search links, not provider-specific
+          booking pages. Confirm qualifications and availability directly.
+        </p>
+        <div id="doctor-directory" class="facility-list">
+          <p class="muted small">Loading project directory...</p>
+        </div>
+      </section>
+      <p class="source-note">Map data © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>. Community listings may be incomplete or out of date and are not medical recommendations.</p>
+        </div>
+      </main>
+    </div>
+  </body>
+</html>

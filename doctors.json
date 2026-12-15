@@ -1,0 +1,53 @@
+[
+  {
+    "id": "doc_01",
+    "name": "Manipal Hospital Pulmonology Dept",
+    "specialty": "Pulmonologist",
+    "qualification": "Pulmonary & Respiratory Medicine",
+    "experience_years": 15,
+    "hospital": "Manipal Hospital",
+    "city": "Bengaluru",
+    "locality": "Old Airport Road",
+    "focus_areas": [
+      "Pneumonia",
+      "Chest X-Ray Diagnosis",
+      "Lower Respiratory Infections"
+    ],
+    "booking_url": "https://practo.com",
+    "teleconsult_available": true
+  },
+  {
+    "id": "doc_02",
+    "name": "Apollo Hospitals Respiratory Care",
+    "specialty": "Pulmonologist & Critical Care",
+    "qualification": "Pulmonary Medicine",
+    "experience_years": 12,
+    "hospital": "Apollo Hospitals",
+    "city": "Bengaluru",
+    "locality": "Bannerghatta Road",
+    "focus_areas": [
+      "Pneumonia",
+      "Pleural Effusion",
+      "Pulmonary Diagnostics"
+    ],
+    "booking_url": "https://practo.com",
+    "teleconsult_available": true
+  },
+  {
+    "id": "doc_03",
+    "name": "Fortis Hospital Chest Clinic",
+    "specialty": "Pulmonologist",
+    "qualification": "Chest & Respiratory Medicine",
+    "experience_years": 14,
+    "hospital": "Fortis Hospital",
+    "city": "Bengaluru",
+    "locality": "Sadashivanagar",
+    "focus_areas": [
+      "Pneumonia",
+      "Chest Imaging Review",
+      "COPD"
+    ],
+    "booking_url": "https://practo.com",
+    "teleconsult_available": false
+  }
+]
