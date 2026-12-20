@@ -121,9 +121,10 @@
 
   /* ---------- Navigation drawer (mobile) ---------- */
   function initDrawer() {
-    const side = $("#consult-sidebar"), scrim = $("#consult-sidebar-scrim");
-    const openBtn = $("#consult-menu-button"), closeBtn = $("#consult-sidebar-close");
+    const side = $("#consult-sidebar,#sidebar"), scrim = $("#consult-sidebar-scrim,#sidebar-scrim");
+    const openBtn = $("#consult-menu-button,#menu-button"), closeBtn = $("#consult-sidebar-close,#sidebar-close");
     if (!side || !scrim) return;
+    side.style.transition = "none"; scrim.style.transition = "none"; // JS owns the motion
     const x = new Spring(-258); let W = 258, open = false, d = null;
     x.on((v) => {
       side.style.transform = `translate3d(${v}px,0,0)`;
@@ -173,6 +174,8 @@
     }
     openBtn?.addEventListener("click", () => go(true));
     closeBtn?.addEventListener("click", () => go(false));
+    side.addEventListener("click", (e) => { if (MOBILE.matches && e.target.closest(".nav-link")) go(false); });
+    if (window.ResizeObserver) new ResizeObserver(layout).observe(side); // app shell is hidden until sign-in
     addEventListener("keydown", (e) => e.key === "Escape" && open && MOBILE.matches && go(false));
     addEventListener("resize", layout); MOBILE.addEventListener("change", layout);
     layout();
@@ -180,7 +183,7 @@
 
   /* ---------- Press feedback on pointer-down ---------- */
   function initPress() {
-    const SEL = ".button,.nav-link,.icon-button,.facility-card,.sheet-grab";
+    const SEL = ".button,.nav-link,.icon-button,.facility-card,.sheet-grab,.quick-card,.stat-card,.question-button";
     const springs = new WeakMap(); let cur = null;
     const get = (el) => {
       let s = springs.get(el);
@@ -194,7 +197,7 @@
     document.addEventListener("pointerdown", (e) => {
       const el = e.target.closest(SEL); if (!el || el.disabled) return;
       el.dataset.pressed = ""; cur = { el, x: e.clientX, y: e.clientY };
-      if (!RM.matches) get(el).to(0.965, { response: 0.16 }); // same frame as touch
+      if (!RM.matches) get(el).to(el.offsetWidth > 280 ? 0.985 : 0.965, { response: 0.16 }); // same frame as touch
     }, { passive: true });
     document.addEventListener("pointermove", (e) => {
       if (cur && Math.hypot(e.clientX - cur.x, e.clientY - cur.y) > 10) end(); // became a scroll/drag

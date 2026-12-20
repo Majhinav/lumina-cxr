@@ -3,14 +3,14 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#f8fafc">
+    <meta name="theme-color" content="#fbfbfd">
     <title>Find specialists | Lumina CXR</title>
     <link rel="stylesheet" href="/app-assets/app.css">
     <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
     <style>
       .consult-page { max-width: 1240px; margin: 0 auto; padding: 26px; }
       .consult-header { display:flex; align-items:center; justify-content:space-between; gap:16px; margin-bottom:22px; }
-      .consult-brand { display:flex; align-items:center; gap:10px; color:#0f172a; font-weight:700; }
+      .consult-brand { display:flex; align-items:center; gap:10px; color:var(--ink); font-weight:700; }
       .consult-controls { display:grid; grid-template-columns:minmax(180px,1fr) auto; align-items:end; gap:12px; padding:17px; }
       .consult-controls .field { margin:0; }
       .consult-layout { display:grid; grid-template-columns:minmax(0,1.15fr) minmax(340px,.85fr); gap:15px; margin-top:15px; }
@@ -40,17 +40,24 @@
         .consult-header { align-items:flex-start; flex-direction:column; }
       }
 
+      /* ---- Apple skin for consult-specific parts ---- */
+      .consult-page{padding-top:40px}
+      .consult-controls{padding:22px}
+      .consult-results,.consult-directory{padding:28px}
+      #map{border:0;border-radius:22px;background:#e8e8ed}
+      .facility-card{border:0;border-radius:18px;background:#fff}
+      .facility-card:hover{box-shadow:none}
+      .facility-card.active{box-shadow:0 0 0 2px var(--blue)}
+      .facility-filter label{border:0;border-radius:980px;background:#e8e8ed;color:var(--ink);font-size:14px}
+      .facility-filter label:has(input:checked){background:var(--ink);color:#fff}
+      .facility-filter input{accent-color:#fff}
+      .facility-filter legend{color:var(--ink2);font-size:14px}
+      .hours-details{color:var(--ink2)}
       /* ---- fluid layer: materials + gesture surfaces (motion is driven by fluid.js, not CSS) ---- */
       .button,.nav-link,.icon-button,.facility-card{transition:background-color .15s,border-color .15s,box-shadow .15s}
       .button:hover{transform:none}
-      .topbar{background:rgb(255 255 255/.72);backdrop-filter:blur(20px) saturate(1.6)}
       .sheet-grab{display:none}
       @media(max-width:850px){
-        .sidebar{transition:none!important;transform:translate3d(-100%,0,0);touch-action:pan-y;
-          background:rgb(255 255 255/.86);backdrop-filter:blur(28px) saturate(1.5);box-shadow:0 0 48px rgb(15 23 42/.16)}
-        .sidebar-scrim{display:block!important;opacity:1!important;visibility:visible!important;position:fixed;inset:0;z-index:19;
-          background:rgb(15 23 42/calc(var(--scrim,0)*.4));backdrop-filter:blur(calc(var(--scrim,0)*5px));
-          pointer-events:none;touch-action:none;transition:none!important}
         .consult-page{padding-bottom:180px}
         .consult-results{position:fixed;z-index:15;left:0;right:0;bottom:-60px;height:calc(100dvh - 76px + 60px);max-height:none;
           margin:0;padding:0 14px 60px;display:flex;flex-direction:column;overflow:hidden;touch-action:none;will-change:transform;
@@ -81,17 +88,17 @@
         </div>
         <p class="nav-caption">WORKSPACE</p>
         <nav class="sidebar-nav" aria-label="Main navigation">
-          <a class="nav-link" href="/?view=overview"><span class="nav-icon" aria-hidden="true">O</span>Overview Dashboard</a>
-          <a class="nav-link" href="/?view=analysis"><span class="nav-icon" aria-hidden="true">+</span>New X-ray Analysis</a>
-          <a class="nav-link" href="/?view=reports"><span class="nav-icon" aria-hidden="true">R</span>My Reports</a>
-          <a class="nav-link" href="/?view=compare"><span class="nav-icon" aria-hidden="true">&lt;&gt;</span>Compare Scans</a>
-          <a class="nav-link active" href="/consult?focus=respiratory" aria-current="page"><span class="nav-icon" aria-hidden="true">M</span>Find Specialists &amp; Consult</a>
-          <a class="nav-link" href="/?view=verification"><span class="nav-icon" aria-hidden="true">V</span>Get Instant Verification</a>
-          <a class="nav-link" href="/?view=assistant"><span class="nav-icon" aria-hidden="true">?</span>Chest Health Assistant</a>
+          <a class="nav-link" href="/?view=overview"><span class="nav-icon" aria-hidden="true">O</span>Overview</a>
+          <a class="nav-link" href="/?view=analysis"><span class="nav-icon" aria-hidden="true">+</span>Analyze</a>
+          <a class="nav-link" href="/?view=reports"><span class="nav-icon" aria-hidden="true">R</span>Reports</a>
+          <a class="nav-link" href="/?view=compare"><span class="nav-icon" aria-hidden="true">&lt;&gt;</span>Compare</a>
+          <a class="nav-link active" href="/consult?focus=respiratory" aria-current="page"><span class="nav-icon" aria-hidden="true">M</span>Specialists</a>
+          <a class="nav-link" href="/?view=verification"><span class="nav-icon" aria-hidden="true">V</span>Verify</a>
+          <a class="nav-link" href="/?view=assistant"><span class="nav-icon" aria-hidden="true">?</span>Assistant</a>
         </nav>
         <div class="sidebar-bottom">
           <div class="privacy-note"><span class="privacy-dot"></span><span>Private to your account<br><small>Location is not saved</small></span></div>
-          <a class="nav-link" href="/">Back to workspace</a>
+          <a class="nav-link" href="/">Workspace</a>
         </div>
       </aside>
       <div id="consult-sidebar-scrim" class="sidebar-scrim"></div>
@@ -104,7 +111,7 @@
         </header>
         <div class="consult-page">
       <div class="page-heading">
-        <p class="eyebrow">FIND RESPIRATORY CARE</p>
+        <p class="eyebrow">Find respiratory care</p>
         <h1>Specialists &amp; consult</h1>
         <p class="muted">Find nearby hospitals, clinics, and doctors using OpenStreetMap community data.</p>
       </div>
@@ -139,7 +146,7 @@
           <button class="sheet-grab" type="button" aria-label="Resize results panel" aria-expanded="false"></button>
           <div class="sheet-scroll">
           <div class="card-heading">
-            <div><p class="eyebrow">OPENSTREETMAP RESULTS</p><h2>Nearby hospitals and facilities</h2></div>
+            <div><p class="eyebrow">Openstreetmap results</p><h2>Nearby hospitals and facilities</h2></div>
           </div>
           <fieldset class="facility-filter">
             <legend>Facility filter</legend>
@@ -154,7 +161,7 @@
         </section>
       </div>
       <section class="card consult-directory">
-        <p class="eyebrow">PROJECT DIRECTORY</p>
+        <p class="eyebrow">Project directory</p>
         <h2>Curated specialist entries</h2>
         <p class="muted small">
           These entries come from the project directory and are not independently verified
