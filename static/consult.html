@@ -39,9 +39,36 @@
         .consult-controls { grid-template-columns:1fr; }
         .consult-header { align-items:flex-start; flex-direction:column; }
       }
+
+      /* ---- fluid layer: materials + gesture surfaces (motion is driven by fluid.js, not CSS) ---- */
+      .button,.nav-link,.icon-button,.facility-card{transition:background-color .15s,border-color .15s,box-shadow .15s}
+      .button:hover{transform:none}
+      .topbar{background:rgb(255 255 255/.72);backdrop-filter:blur(20px) saturate(1.6)}
+      .sheet-grab{display:none}
+      @media(max-width:850px){
+        .sidebar{transition:none!important;transform:translate3d(-100%,0,0);touch-action:pan-y;
+          background:rgb(255 255 255/.86);backdrop-filter:blur(28px) saturate(1.5);box-shadow:0 0 48px rgb(15 23 42/.16)}
+        .sidebar-scrim{display:block!important;opacity:1!important;visibility:visible!important;position:fixed;inset:0;z-index:19;
+          background:rgb(15 23 42/calc(var(--scrim,0)*.4));backdrop-filter:blur(calc(var(--scrim,0)*5px));
+          pointer-events:none;touch-action:none;transition:none!important}
+        .consult-page{padding-bottom:180px}
+        .consult-results{position:fixed;z-index:15;left:0;right:0;bottom:-60px;height:calc(100dvh - 76px + 60px);max-height:none;
+          margin:0;padding:0 14px 60px;display:flex;flex-direction:column;overflow:hidden;touch-action:none;will-change:transform;
+          border:0;border-top:1px solid rgb(255 255 255/.7);border-radius:22px 22px 0 0;transform:translate3d(0,100%,0);
+          background:rgb(255 255 255/.84);backdrop-filter:blur(28px) saturate(1.6);
+          box-shadow:0 -10px 40px rgb(15 23 42/calc(.05 + var(--p,0)*.12))}
+        .sheet-grab{display:grid;place-items:center;flex:none;height:30px;margin:0 -14px;padding:0;border:0;background:none;cursor:grab;touch-action:none}
+        .sheet-grab::before{content:"";width:38px;height:5px;border-radius:3px;background:rgb(15 23 42/.22)}
+        .consult-results.dragging{cursor:grabbing}
+        .sheet-scroll{flex:1;min-height:0;overflow:hidden;overscroll-behavior:contain;touch-action:none;opacity:calc(.55 + var(--p,0)*.45)}
+        .consult-results.is-full .sheet-scroll{overflow:auto;touch-action:pan-y}
+        .facility-card{background:rgb(255 255 255/.92)}
+      }
+      @media(prefers-reduced-motion:reduce){[data-pressed]{filter:brightness(.94)}}
     </style>
     <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" defer></script>
     <script src="/consult-assets/consult.js" defer></script>
+    <script src="/consult-assets/fluid.js" defer></script>
   </head>
   <body>
     <div class="app-shell">
@@ -108,7 +135,9 @@
       </p>
       <div class="consult-layout">
         <div id="map" aria-label="OpenStreetMap of nearby hospitals and clinics"></div>
-        <section class="card consult-results" aria-label="Search results">
+        <section id="results-sheet" class="card consult-results" aria-label="Search results">
+          <button class="sheet-grab" type="button" aria-label="Resize results panel" aria-expanded="false"></button>
+          <div class="sheet-scroll">
           <div class="card-heading">
             <div><p class="eyebrow">OPENSTREETMAP RESULTS</p><h2>Nearby hospitals and facilities</h2></div>
           </div>

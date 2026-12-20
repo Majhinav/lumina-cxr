@@ -18,17 +18,7 @@
   const CACHE_TTL = 5 * 60 * 1000;
   const SEARCH_RADIUS_METERS = 15000;
 
-  function closeSidebar() {
-    document.getElementById("consult-sidebar").classList.remove("open");
-    document.getElementById("consult-sidebar-scrim").classList.remove("visible");
-  }
-
-  document.getElementById("consult-menu-button").addEventListener("click", () => {
-    document.getElementById("consult-sidebar").classList.add("open");
-    document.getElementById("consult-sidebar-scrim").classList.add("visible");
-  });
-  document.getElementById("consult-sidebar-close").addEventListener("click", closeSidebar);
-  document.getElementById("consult-sidebar-scrim").addEventListener("click", closeSidebar);
+  // Sidebar drawer + results sheet gestures live in fluid.js
 
   function escapeHtml(value) {
     return String(value ?? "").replace(/[&<>"']/g, (character) => ({
@@ -222,6 +212,7 @@
   function selectFacility(index) {
     const facility = getVisibleFacilities().facilities[index];
     if (!facility) return;
+    document.dispatchEvent(new CustomEvent("sheet-reveal", { detail: "select" }));
     state.map.panTo([facility.lat, facility.lon]);
     state.map.setZoom(Math.max(state.map.getZoom(), 15));
     resultsElement.querySelectorAll(".facility-card").forEach((card) => {
@@ -266,6 +257,7 @@
       }
       state.facilities = Array.isArray(payload.facilities) ? payload.facilities : [];
       renderFacilities();
+      document.dispatchEvent(new CustomEvent("sheet-reveal", { detail: "results" }));
       if (state.facilities.length === 0) {
         status("No facility listings were found within 15 km. Try a city or PIN search.");
       } else {
