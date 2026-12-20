@@ -208,7 +208,7 @@
 
   initPress(); initDrawer(); initSheet();
 })();
-/* ---------- MAX Clinical Backlit Edge Aura & Thoracic Contour ---------- */
+/* ---------- MAX Clinical Backlit Edge Aura & Illustrative Thoracic Contour ---------- */
 (() => {
   const shell = document.getElementById("app-shell");
   const overview = document.getElementById("view-overview");
@@ -219,30 +219,103 @@
   stage.setAttribute("aria-hidden", "true");
   stage.innerHTML = `
     <div class="cxr-edge-aura"></div>
-<svg class="cxr-thoracic-svg" viewBox="0 0 1200 760" fill="none">
-      <path d="M600 68 V228" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
-      <path d="M593 84 H607 M592 104 H608 M592 124 H608 M592 144 H608 M592 164 H608 M592 184 H608 M593 204 H607" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" opacity="0.65"/>
-      <path d="M600 228 C576 250 546 270 508 296 M548 269 C520 272 492 264 468 248 M532 280 C508 312 486 350 470 398 M508 296 C476 318 444 334 412 344" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
-      <path d="M600 228 C624 250 654 270 692 296 M652 269 C680 272 708 264 732 248 M668 280 C692 312 714 350 730 398 M692 296 C724 318 756 334 788 344" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
-      <path d="M566 132 C504 114 420 112 332 146" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
-      <path d="M634 132 C696 114 780 112 868 146" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
-      <path d="M558 148 C516 142 464 166 426 226 C382 296 356 402 362 516 C366 572 396 602 448 594 C498 586 534 554 556 516 C568 494 568 456 562 414 C554 356 566 286 574 218 C578 182 574 152 558 148 Z" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/>
-      <path d="M642 148 C684 142 736 166 774 226 C818 296 844 402 838 516 C834 572 804 602 752 594 C702 586 666 554 644 516 C632 494 632 456 638 414 C646 356 634 286 626 218 C622 182 626 152 642 148 Z" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/>
-      <path d="M376 382 C432 406 494 428 558 446" stroke="currentColor" stroke-width="1.4" stroke-dasharray="6 8" stroke-linecap="round" opacity="0.75"/>
-      <path d="M824 382 C768 406 706 428 642 446" stroke="currentColor" stroke-width="1.4" stroke-dasharray="6 8" stroke-linecap="round" opacity="0.75"/>
-      <path d="M644 334 C704 336 762 344 816 356" stroke="currentColor" stroke-width="1.4" stroke-dasharray="6 8" stroke-linecap="round" opacity="0.65"/>
-      <path d="M472 176 C418 192 372 224 344 264" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" opacity="0.78"/>
-      <path d="M728 176 C782 192 828 224 856 264" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" opacity="0.78"/>
-      <path d="M442 232 C384 252 338 292 314 342" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" opacity="0.78"/>
-      <path d="M758 232 C816 252 862 292 886 342" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" opacity="0.78"/>
-      <path d="M418 294 C358 318 314 364 296 422" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" opacity="0.78"/>
-      <path d="M782 294 C842 318 886 364 904 422" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" opacity="0.78"/>
-      <path d="M402 362 C344 388 304 438 292 502" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" opacity="0.72"/>
-      <path d="M798 362 C856 388 896 438 908 502" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" opacity="0.72"/>
-      <path d="M396 434 C346 460 314 508 308 568" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" opacity="0.62"/>
-      <path d="M804 434 C854 460 886 508 892 568" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" opacity="0.62"/>
-      <path d="M338 632 C424 584 514 582 600 618 C686 582 776 584 862 632" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" opacity="0.65"/>
-      <path d="M236 110 H264 M250 96 V124 M936 110 H964 M950 96 V124 M236 650 H264 M250 636 V664 M936 650 H964 M950 636 V664" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" opacity="0.55"/>
+    <svg class="cxr-thoracic-svg" viewBox="0 0 1200 760" fill="none">
+      <defs>
+        <radialGradient id="cxrLungFill" cx="50%" cy="46%" r="52%">
+          <stop offset="0%" stop-color="currentColor" stop-opacity="0.16" />
+          <stop offset="68%" stop-color="currentColor" stop-opacity="0.06" />
+          <stop offset="100%" stop-color="currentColor" stop-opacity="0.0" />
+        </radialGradient>
+        <linearGradient id="cxrPleuraGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" stop-color="currentColor" stop-opacity="0.95" />
+          <stop offset="75%" stop-color="currentColor" stop-opacity="0.7" />
+          <stop offset="100%" stop-color="currentColor" stop-opacity="0.25" />
+        </linearGradient>
+      </defs>
+
+      <!-- Subtle Clavicle & Thoracic Inlet Framing -->
+      <path d="M562 122 C492 104 408 106 324 142" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" opacity="0.42" />
+      <path d="M638 122 C708 104 792 106 876 142" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" opacity="0.42" />
+
+      <!-- Trachea with Cartilage Rings & Carina Bifurcation -->
+      <path d="M591 58 L591 218 C591 228 584 236 574 244 L518 286" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" opacity="0.85" />
+      <path d="M609 58 L609 218 C609 228 616 236 626 244 L682 286" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" opacity="0.85" />
+      <path d="M593 74 H607 M593 90 H607 M593 106 H607 M593 122 H607 M593 138 H607 M593 154 H607 M593 170 H607 M593 186 H607 M593 202 H607" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" opacity="0.55" />
+
+      <!-- Anatomical Right Lung (Viewer's Left: 3 Lobes + Sharp Costophrenic Angle) -->
+      <path d="M558 142
+               C526 136 486 156 454 202
+               C412 262 378 352 368 458
+               C362 518 364 562 372 586
+               C398 566 442 548 492 548
+               C528 548 552 556 566 566
+               C572 536 568 482 562 426
+               C556 368 562 292 570 218
+               C574 180 572 146 558 142 Z"
+            fill="url(#cxrLungFill)"
+            stroke="url(#cxrPleuraGrad)"
+            stroke-width="2.4"
+            stroke-linejoin="round" />
+
+      <!-- Anatomical Left Lung (Viewer's Right: 2 Lobes + Realistic Cardiac Notch) -->
+      <path d="M642 142
+               C674 136 714 156 746 202
+               C788 262 822 352 832 458
+               C838 518 836 562 828 586
+               C802 566 758 548 708 548
+               C684 548 666 552 654 558
+               C668 524 684 484 682 444
+               C680 404 654 378 638 352
+               C628 334 630 284 630 218
+               C630 180 628 146 642 142 Z"
+            fill="url(#cxrLungFill)"
+            stroke="url(#cxrPleuraGrad)"
+            stroke-width="2.4"
+            stroke-linejoin="round" />
+
+      <!-- Oblique & Horizontal Interlobar Fissures -->
+      <path d="M384 374 C438 408 498 442 564 474" stroke="currentColor" stroke-width="1.3" stroke-dasharray="5 7" stroke-linecap="round" opacity="0.65" />
+      <path d="M398 318 C454 322 508 326 562 328" stroke="currentColor" stroke-width="1.2" stroke-dasharray="4 7" stroke-linecap="round" opacity="0.55" />
+      <path d="M816 374 C762 408 702 442 644 470" stroke="currentColor" stroke-width="1.3" stroke-dasharray="5 7" stroke-linecap="round" opacity="0.65" />
+
+      <!-- Detailed Bronchial Tree – Right Lung (Viewer's Left) -->
+      <g stroke="currentColor" stroke-linecap="round" opacity="0.82">
+        <!-- Upper Lobe Bronchi -->
+        <path d="M542 268 C516 244 494 218 476 192" stroke-width="1.8" />
+        <path d="M506 232 C484 234 462 242 442 254" stroke-width="1.3" />
+        <path d="M492 214 C494 192 502 174 514 160" stroke-width="1.1" />
+        <path d="M466 242 C448 260 434 282 424 304" stroke-width="1.0" opacity="0.75" />
+        <!-- Middle & Lower Lobe Bronchi -->
+        <path d="M518 286 C486 312 454 348 428 394" stroke-width="1.8" />
+        <path d="M482 320 C452 324 424 336 400 356" stroke-width="1.3" />
+        <path d="M458 352 C432 378 412 412 398 452" stroke-width="1.2" />
+        <path d="M438 380 C414 422 396 472 388 526" stroke-width="1.1" opacity="0.8" />
+        <path d="M498 306 C488 356 482 414 480 478" stroke-width="1.4" />
+        <path d="M488 372 C468 414 454 462 446 514" stroke-width="1.1" opacity="0.8" />
+        <path d="M484 416 C502 454 516 492 524 528" stroke-width="1.0" opacity="0.75" />
+      </g>
+
+      <!-- Detailed Bronchial Tree – Left Lung (Viewer's Right) -->
+      <g stroke="currentColor" stroke-linecap="round" opacity="0.82">
+        <!-- Upper Lobe Bronchi -->
+        <path d="M658 268 C684 244 706 218 724 192" stroke-width="1.8" />
+        <path d="M694 232 C716 234 738 242 758 254" stroke-width="1.3" />
+        <path d="M708 214 C706 192 698 174 686 160" stroke-width="1.1" />
+        <path d="M734 242 C752 260 766 282 776 304" stroke-width="1.0" opacity="0.75" />
+        <!-- Lingular & Lower Lobe Bronchi -->
+        <path d="M682 286 C714 312 746 348 772 394" stroke-width="1.8" />
+        <path d="M718 320 C748 324 776 336 800 356" stroke-width="1.3" />
+        <path d="M742 352 C768 378 788 412 802 452" stroke-width="1.2" />
+        <path d="M762 380 C786 422 804 472 812 526" stroke-width="1.1" opacity="0.8" />
+        <path d="M702 306 C714 356 722 414 726 478" stroke-width="1.4" />
+        <path d="M714 372 C736 414 752 462 762 514" stroke-width="1.1" opacity="0.8" />
+        <path d="M720 416 C706 454 696 492 692 524" stroke-width="1.0" opacity="0.75" />
+      </g>
+
+      <!-- Diaphragmatic Domes & Precision DICOM Registration Markers -->
+      <path d="M342 612 C412 562 496 558 574 584" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" opacity="0.5" />
+      <path d="M858 612 C788 562 708 560 638 584" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" opacity="0.5" />
+      <path d="M248 112 H272 M260 100 V124 M928 112 H952 M940 100 V124 M248 638 H272 M260 626 V650 M928 638 H952 M940 626 V650" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" opacity="0.45" />
     </svg>
   `;
   shell.prepend(stage);
@@ -251,3 +324,4 @@
   sync();
   new MutationObserver(sync).observe(overview, { attributes: true, attributeFilter: ["hidden"] });
 })();
+
