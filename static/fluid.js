@@ -208,3 +208,46 @@
 
   initPress(); initDrawer(); initSheet();
 })();
+/* ---------- MAX Clinical Backlit Edge Aura & Thoracic Contour ---------- */
+(() => {
+  const shell = document.getElementById("app-shell");
+  const overview = document.getElementById("view-overview");
+  if (!shell || !overview || document.querySelector(".cxr-ambient-stage")) return;
+
+  const stage = document.createElement("div");
+  stage.className = "cxr-ambient-stage";
+  stage.setAttribute("aria-hidden", "true");
+  stage.innerHTML = `
+    <div class="cxr-edge-aura"></div>
+<svg class="cxr-thoracic-svg" viewBox="0 0 1200 760" fill="none">
+      <path d="M600 68 V228" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
+      <path d="M593 84 H607 M592 104 H608 M592 124 H608 M592 144 H608 M592 164 H608 M592 184 H608 M593 204 H607" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" opacity="0.65"/>
+      <path d="M600 228 C576 250 546 270 508 296 M548 269 C520 272 492 264 468 248 M532 280 C508 312 486 350 470 398 M508 296 C476 318 444 334 412 344" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+      <path d="M600 228 C624 250 654 270 692 296 M652 269 C680 272 708 264 732 248 M668 280 C692 312 714 350 730 398 M692 296 C724 318 756 334 788 344" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+      <path d="M566 132 C504 114 420 112 332 146" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+      <path d="M634 132 C696 114 780 112 868 146" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+      <path d="M558 148 C516 142 464 166 426 226 C382 296 356 402 362 516 C366 572 396 602 448 594 C498 586 534 554 556 516 C568 494 568 456 562 414 C554 356 566 286 574 218 C578 182 574 152 558 148 Z" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/>
+      <path d="M642 148 C684 142 736 166 774 226 C818 296 844 402 838 516 C834 572 804 602 752 594 C702 586 666 554 644 516 C632 494 632 456 638 414 C646 356 634 286 626 218 C622 182 626 152 642 148 Z" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/>
+      <path d="M376 382 C432 406 494 428 558 446" stroke="currentColor" stroke-width="1.4" stroke-dasharray="6 8" stroke-linecap="round" opacity="0.75"/>
+      <path d="M824 382 C768 406 706 428 642 446" stroke="currentColor" stroke-width="1.4" stroke-dasharray="6 8" stroke-linecap="round" opacity="0.75"/>
+      <path d="M644 334 C704 336 762 344 816 356" stroke="currentColor" stroke-width="1.4" stroke-dasharray="6 8" stroke-linecap="round" opacity="0.65"/>
+      <path d="M472 176 C418 192 372 224 344 264" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" opacity="0.78"/>
+      <path d="M728 176 C782 192 828 224 856 264" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" opacity="0.78"/>
+      <path d="M442 232 C384 252 338 292 314 342" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" opacity="0.78"/>
+      <path d="M758 232 C816 252 862 292 886 342" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" opacity="0.78"/>
+      <path d="M418 294 C358 318 314 364 296 422" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" opacity="0.78"/>
+      <path d="M782 294 C842 318 886 364 904 422" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" opacity="0.78"/>
+      <path d="M402 362 C344 388 304 438 292 502" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" opacity="0.72"/>
+      <path d="M798 362 C856 388 896 438 908 502" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" opacity="0.72"/>
+      <path d="M396 434 C346 460 314 508 308 568" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" opacity="0.62"/>
+      <path d="M804 434 C854 460 886 508 892 568" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" opacity="0.62"/>
+      <path d="M338 632 C424 584 514 582 600 618 C686 582 776 584 862 632" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" opacity="0.65"/>
+      <path d="M236 110 H264 M250 96 V124 M936 110 H964 M950 96 V124 M236 650 H264 M250 636 V664 M936 650 H964 M950 636 V664" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" opacity="0.55"/>
+    </svg>
+  `;
+  shell.prepend(stage);
+
+  const sync = () => shell.classList.toggle("is-overview", !overview.hidden);
+  sync();
+  new MutationObserver(sync).observe(overview, { attributes: true, attributeFilter: ["hidden"] });
+})();
